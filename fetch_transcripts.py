@@ -20,6 +20,10 @@ from youtube_transcript_api._errors import (
 from config import CHANNELS_FILE, TRANSCRIPTS_DIR
 
 
+# Module-level API instance (youtube-transcript-api 1.x is instance-based)
+_api = YouTubeTranscriptApi()
+
+
 def fetch_transcript(video_id: str) -> Optional[List[dict]]:
     """
     Fetch transcript for a single YouTube video.
@@ -32,17 +36,10 @@ def fetch_transcript(video_id: str) -> Optional[List[dict]]:
         or None if transcript unavailable.
     """
     try:
-        transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
-
-        # Try to get English transcript first
-        try:
-            transcript = transcript_list.find_transcript(['en', 'en-US', 'en-GB'])
-        except NoTranscriptFound:
-            # Fall back to auto-generated
-            transcript = transcript_list.find_generated_transcript(['en'])
-
-        return transcript.fetch()
-
+        # youtube-transcript-api 1.x uses instance methods
+        transcript = _api.fetch(video_id, languages=['en', 'en-US', 'en-GB'])
+        # Convert FetchedTranscript to list of dicts
+        return [{'text': s.text, 'start': s.start, 'duration': s.duration} for s in transcript]
     except (NoTranscriptFound, TranscriptsDisabled, VideoUnavailable) as e:
         print(f"  Could not fetch transcript for {video_id}: {e}")
         return None
@@ -103,11 +100,19 @@ def fetch_all_transcripts(channels_file: str = CHANNELS_FILE,
 
     stats = {"success": 0, "failed": 0, "skipped": 0, "videos": []}
 
-    for channel in data["channels"]:
-        channel_name = channel["name"]
-        print(f"\nProcessing channel: {channel_name}")
+    # Support both old "channels" format and new "places" format
+    places = data.get("places", data.get("channels", []))
 
-        for video in channel["videos"]:
+    for place in places:
+        # Handle both formats: "name" + "state" (new) or just "name" (old)
+        if "state" in place:
+            place_name = f"{place['name']}, {place['state']}"
+        else:
+            place_name = place.get("name", "Unknown")
+
+        print(f"\nProcessing: {place_name}")
+
+        for video in place.get("videos", []):
             video_id = video["id"]
             title = video.get("title", "Unknown")
 
@@ -128,11 +133,11 @@ def fetch_all_transcripts(channels_file: str = CHANNELS_FILE,
             transcript = fetch_transcript(video_id)
 
             if transcript:
-                save_transcript(video_id, channel_name, title, transcript, output_dir)
+                save_transcript(video_id, place_name, title, transcript, output_dir)
                 stats["success"] += 1
                 stats["videos"].append({
                     "video_id": video_id,
-                    "channel": channel_name,
+                    "channel": place_name,
                     "title": title,
                     "segments": len(transcript)
                 })

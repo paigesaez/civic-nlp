@@ -1,105 +1,97 @@
 {
-  "channels": [
+  "_source": "CivicSearch API (civicsearch.org/api/get_place_list)",
+  "_updated": "2026-01-20",
+  "_note": "Video IDs from CivicSearch. Use youtube-transcript-api to fetch transcripts.",
+  "places": [
     {
-      "name": "Austin City Council",
-      "city": "Austin",
-      "state": "TX",
-      "youtube_channel": "austintexasgov",
+      "name": "St. Louis",
+      "state": "MO",
+      "query_id": "st-louis-missouri",
+      "num_meetings": 591,
       "videos": [
-        {"id": "REPLACE_WITH_VIDEO_ID_1", "title": "City Council Meeting - January 2026"},
-        {"id": "REPLACE_WITH_VIDEO_ID_2", "title": "City Council Meeting - December 2025"}
+        {"id": "IInxQVYPI6Y", "title": "Housing, Urban Development and Zoning Committee - January 13, 2026"}
       ]
     },
     {
-      "name": "Seattle City Council",
-      "city": "Seattle",
-      "state": "WA",
-      "youtube_channel": "seabornnow",
+      "name": "Nashville",
+      "state": "TN",
+      "query_id": "nashville-davidson-metropolitan-government-tennessee",
+      "num_meetings": 516,
       "videos": [
-        {"id": "REPLACE_WITH_VIDEO_ID_3", "title": "Full Council Meeting"},
-        {"id": "REPLACE_WITH_VIDEO_ID_4", "title": "Budget Committee Meeting"}
+        {"id": "7BuDafZavNw", "title": "Continuum of Care: Homelessness Planning Council - January 14, 2026"}
       ]
     },
     {
-      "name": "Denver City Council",
-      "city": "Denver",
-      "state": "CO",
-      "youtube_channel": "dabornnow",
+      "name": "Greenfield",
+      "state": "MA",
+      "query_id": "greenfield-town-massachusetts",
+      "num_meetings": 325,
       "videos": [
-        {"id": "REPLACE_WITH_VIDEO_ID_5", "title": "City Council Session"},
-        {"id": "REPLACE_WITH_VIDEO_ID_6", "title": "Planning Commission"}
+        {"id": "SECvMJ4Hk4c", "title": "Special Meeting of the Greenfield School Committee - January 8, 2026"}
       ]
     },
     {
-      "name": "Portland City Council",
-      "city": "Portland",
-      "state": "OR",
-      "youtube_channel": "portlandoregon",
+      "name": "Baltimore",
+      "state": "MD",
+      "query_id": "baltimore-maryland",
+      "num_meetings": 264,
       "videos": [
-        {"id": "REPLACE_WITH_VIDEO_ID_7", "title": "Council Meeting"},
-        {"id": "REPLACE_WITH_VIDEO_ID_8", "title": "Work Session"}
+        {"id": "YyeoelW2X54", "title": "City Council Hearing: Labor & Workforce Committee - January 14, 2026"}
       ]
     },
     {
-      "name": "Minneapolis City Council",
-      "city": "Minneapolis",
+      "name": "Minneapolis",
       "state": "MN",
-      "youtube_channel": "minnborntv",
+      "query_id": "minneapolis-minnesota",
+      "num_meetings": 262,
       "videos": [
-        {"id": "REPLACE_WITH_VIDEO_ID_9", "title": "Regular Meeting"},
-        {"id": "REPLACE_WITH_VIDEO_ID_10", "title": "Committee of the Whole"}
+        {"id": "ArpJb7bsepg", "title": "Board of Estimate and Taxation - January 14, 2026"}
       ]
     },
     {
-      "name": "San Jose City Council",
-      "city": "San Jose",
+      "name": "Pittsburgh",
+      "state": "PA",
+      "query_id": "pittsburgh-pennsylvania",
+      "num_meetings": 237,
+      "videos": [
+        {"id": "YoKKM8nsFTI", "title": "Pittsburgh City Council Standing Committees - January 14, 2026"}
+      ]
+    },
+    {
+      "name": "Pacifica",
       "state": "CA",
-      "youtube_channel": "cityofsanjose",
+      "query_id": "pacifica-california",
+      "num_meetings": 228,
       "videos": [
-        {"id": "REPLACE_WITH_VIDEO_ID_11", "title": "City Council Meeting"},
-        {"id": "REPLACE_WITH_VIDEO_ID_12", "title": "Rules Committee"}
+        {"id": "-DwWcie3OKY", "title": "San Mateo County Board of Supervisors - January 13, 2026"}
       ]
     },
     {
-      "name": "Phoenix City Council",
-      "city": "Phoenix",
-      "state": "AZ",
-      "youtube_channel": "cityofphoenixaz",
+      "name": "Norwalk",
+      "state": "CT",
+      "query_id": "norwalk-connecticut",
+      "num_meetings": 220,
       "videos": [
-        {"id": "REPLACE_WITH_VIDEO_ID_13", "title": "Formal Meeting"},
-        {"id": "REPLACE_WITH_VIDEO_ID_14", "title": "Policy Session"}
+        {"id": "LrZrToQWSaI", "title": "City Council - January 13, 2026"}
       ]
     },
     {
-      "name": "Columbus City Council",
-      "city": "Columbus",
-      "state": "OH",
-      "youtube_channel": "columbusohgov",
+      "name": "Toronto",
+      "state": "Ontario",
+      "query_id": "toronto-ontario",
+      "num_meetings": 200,
       "videos": [
-        {"id": "REPLACE_WITH_VIDEO_ID_15", "title": "Regular Meeting"},
-        {"id": "REPLACE_WITH_VIDEO_ID_16", "title": "Zoning Committee"}
+        {"id": "-jtoc2TxQNo", "title": "Budget Committee - January 14, 2026"}
       ]
     },
     {
-      "name": "Charlotte City Council",
-      "city": "Charlotte",
-      "state": "NC",
-      "youtube_channel": "charlottenc",
+      "name": "Portland",
+      "state": "OR",
+      "query_id": "portland-oregon",
+      "num_meetings": 180,
       "videos": [
-        {"id": "REPLACE_WITH_VIDEO_ID_17", "title": "City Council Meeting"},
-        {"id": "REPLACE_WITH_VIDEO_ID_18", "title": "Budget Workshop"}
-      ]
-    },
-    {
-      "name": "San Francisco Board of Supervisors",
-      "city": "San Francisco",
-      "state": "CA",
-      "youtube_channel": "sfgovtv",
-      "videos": [
-        {"id": "REPLACE_WITH_VIDEO_ID_19", "title": "Board Meeting"},
-        {"id": "REPLACE_WITH_VIDEO_ID_20", "title": "Land Use Committee"}
+        {"id": "1xIFABi-RR8", "title": "Prosper Portland Board of Commissioners Meeting - January 14, 2026"}
       ]
     }
-  ],
-  "_instructions": "Replace REPLACE_WITH_VIDEO_ID_X with actual YouTube video IDs from these channels. You can find video IDs in YouTube URLs after 'v=' parameter (e.g., youtube.com/watch?v=dQw4w9WgXcQ -> video ID is dQw4w9WgXcQ)"
+  ]
 }

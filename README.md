@@ -15,7 +15,7 @@ This prototype:
 ```
 civic-prototype/
 ├── config.py               # Topic seeds, phrases, API settings, paths
-├── channels.json           # City channels and video IDs (edit this!)
+├── channels.json           # Places and video IDs (from CivicSearch API)
 ├── fetch_transcripts.py    # YouTube transcript extraction
 ├── build_topics.py         # Datamuse keyword expansion + phrase loading
 ├── classify.py             # Topic classification logic (keywords + phrases)
@@ -44,15 +44,14 @@ source venv/bin/activate  # On macOS/Linux
 pip install -r requirements.txt
 ```
 
-### 3. Add video IDs to channels.json
+### 3. Video IDs in channels.json
 
-Edit `channels.json` and replace the placeholder video IDs with real YouTube video IDs from city council channels.
+The `channels.json` file contains places and video IDs sourced from the [CivicSearch API](https://civicsearch.org/api/get_place_list). The file supports two formats:
 
-**How to find video IDs:**
-1. Go to a city's YouTube channel
-2. Find a city council meeting video
-3. The video ID is the part after `v=` in the URL
-   - Example: `youtube.com/watch?v=dQw4w9WgXcQ` → ID is `dQw4w9WgXcQ`
+- **New format ("places")**: From CivicSearch API with `name`, `state`, `query_id`, and `videos`
+- **Legacy format ("channels")**: Manual entries with `name`, `city`, `state`, `youtube_channel`, and `videos`
+
+The fetch script automatically handles both formats.
 
 ## Usage
 
@@ -180,5 +179,5 @@ After validating the prototype:
 
 ## Dependencies
 
-- `youtube-transcript-api` - Fetches YouTube video transcripts
+- `youtube-transcript-api>=1.0.0` - Fetches YouTube video transcripts (uses instance-based API)
 - `requests` - HTTP client for Datamuse API calls
