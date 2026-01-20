@@ -3,10 +3,12 @@ YouTube Transcript Extractor
 
 Fetches transcripts from YouTube videos using the youtube-transcript-api library.
 """
+from __future__ import annotations
 
 import json
 import os
 from pathlib import Path
+from typing import Optional, List, Dict
 
 from youtube_transcript_api import YouTubeTranscriptApi
 from youtube_transcript_api._errors import (
@@ -18,7 +20,7 @@ from youtube_transcript_api._errors import (
 from config import CHANNELS_FILE, TRANSCRIPTS_DIR
 
 
-def fetch_transcript(video_id: str) -> list[dict] | None:
+def fetch_transcript(video_id: str) -> Optional[List[dict]]:
     """
     Fetch transcript for a single YouTube video.
 
@@ -141,7 +143,7 @@ def fetch_all_transcripts(channels_file: str = CHANNELS_FILE,
     return stats
 
 
-def load_transcript(video_id: str, transcripts_dir: str = TRANSCRIPTS_DIR) -> dict | None:
+def load_transcript(video_id: str, transcripts_dir: str = TRANSCRIPTS_DIR) -> Optional[dict]:
     """
     Load a previously saved transcript.
 

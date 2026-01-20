@@ -3,6 +3,7 @@ Topic Keyword Builder using Datamuse API
 
 Expands seed terms into comprehensive keyword sets for topic classification.
 """
+from __future__ import annotations
 
 import json
 import time

@@ -4,6 +4,7 @@ Topic Classifier
 Scores transcript segments against topic keyword dictionaries
 and assigns topics to videos and segments.
 """
+from __future__ import annotations
 
 import json
 import re
