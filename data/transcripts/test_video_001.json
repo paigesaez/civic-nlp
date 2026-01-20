@@ -1,0 +1,58 @@
+{
+  "video_id": "test_video_001",
+  "channel": "Test City Council",
+  "title": "City Council Meeting - Test",
+  "segment_count": 10,
+  "segments": [
+    {
+      "start": 0,
+      "duration": 30,
+      "text": "Good evening everyone, welcome to the city council meeting."
+    },
+    {
+      "start": 30,
+      "duration": 30,
+      "text": "Today we will discuss affordable housing initiatives in our community."
+    },
+    {
+      "start": 60,
+      "duration": 30,
+      "text": "The housing authority has proposed a new low income housing development."
+    },
+    {
+      "start": 90,
+      "duration": 30,
+      "text": "This project would provide section 8 housing vouchers to residents."
+    },
+    {
+      "start": 120,
+      "duration": 30,
+      "text": "Next, we have a zoning variance request for the downtown area."
+    },
+    {
+      "start": 150,
+      "duration": 30,
+      "text": "The land use committee reviewed the special use permit application."
+    },
+    {
+      "start": 180,
+      "duration": 30,
+      "text": "Moving to budget matters, we need to discuss the general fund allocation."
+    },
+    {
+      "start": 210,
+      "duration": 30,
+      "text": "The fiscal year budget shows a property tax increase of two percent."
+    },
+    {
+      "start": 240,
+      "duration": 30,
+      "text": "The public transit system requires additional funding for bus service expansion."
+    },
+    {
+      "start": 270,
+      "duration": 30,
+      "text": "Finally, the police department requested funds for community policing programs."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+# CivicSearch Prototype
+
+A minimal prototype for extracting and classifying city council meeting transcripts by topic, replicating the CivicSearch/LocalView approach.
+
+## Overview
+
+This prototype:
+1. **Fetches transcripts** from YouTube city council meeting videos
+2. **Expands topic keywords** using the Datamuse API
+3. **Classifies transcripts** by topic using keyword + phrase matching
+4. **Enables search** by topic or keyword
+
+## Project Structure
+
+```
+civic-prototype/
+├── config.py               # Topic seeds, phrases, API settings, paths
+├── channels.json           # City channels and video IDs (edit this!)
+├── fetch_transcripts.py    # YouTube transcript extraction
+├── build_topics.py         # Datamuse keyword expansion + phrase loading
+├── classify.py             # Topic classification logic (keywords + phrases)
+├── main.py                 # CLI pipeline orchestration
+├── requirements.txt        # Python dependencies
+└── data/
+    ├── transcripts/        # Fetched transcript JSON files
+    ├── topics/             # Expanded keyword sets + phrases
+    └── results/            # Classification results
+```
+
+## Setup
+
+### 1. Create and activate virtual environment
+
+```bash
+cd civic-prototype
+python3 -m venv venv
+source venv/bin/activate  # On macOS/Linux
+# or: venv\Scripts\activate  # On Windows
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Add video IDs to channels.json
+
+Edit `channels.json` and replace the placeholder video IDs with real YouTube video IDs from city council channels.
+
+**How to find video IDs:**
+1. Go to a city's YouTube channel
+2. Find a city council meeting video
+3. The video ID is the part after `v=` in the URL
+   - Example: `youtube.com/watch?v=dQw4w9WgXcQ` → ID is `dQw4w9WgXcQ`
+
+## Usage
+
+### Run the full pipeline
+
+```bash
+python main.py --run-all
+```
+
+This will:
+1. Fetch transcripts for all videos in `channels.json`
+2. Build topic keyword sets via Datamuse API + load phrases
+3. Classify all transcripts by topic
+
+### Run individual steps
+
+```bash
+# Fetch transcripts only
+python main.py --fetch
+
+# Build topic keywords only (uses Datamuse API)
+python main.py --build-topics
+
+# Classify transcripts only
+python main.py --classify
+
+# Show data summary
+python main.py --summary
+```
+
+### Search
+
+```bash
+# Search videos by topic
+python main.py --search-topic housing
+python main.py --search-topic budget
+
+# Search segments by keyword or phrase
+python main.py --search-keyword "affordable housing"
+python main.py --search-keyword "tax increase"
+```
+
+## Topics
+
+The prototype classifies content into 8 topic categories using both **single-word keywords** (expanded via Datamuse) and **multi-word phrases** (curated civic terms):
+
+| Topic | Keywords | Phrases | Total Terms |
+|-------|----------|---------|-------------|
+| housing | 200 | 16 | 216 |
+| zoning | 211 | 23 | 234 |
+| budget | 183 | 20 | 203 |
+| public_safety | 218 | 18 | 236 |
+| infrastructure | 238 | 18 | 256 |
+| education | 173 | 15 | 188 |
+| environment | 213 | 20 | 233 |
+| transportation | 221 | 20 | 241 |
+
+### Example Phrases by Topic
+
+| Topic | Example Phrases |
+|-------|-----------------|
+| housing | affordable housing, low income housing, section 8, housing authority |
+| zoning | land use, zoning variance, special use permit, master plan |
+| budget | general fund, fiscal year, property tax, municipal bond |
+| public_safety | police department, community policing, emergency services |
+| infrastructure | public works, water treatment, storm drain, road construction |
+| education | school board, special education, charter school |
+| environment | climate change, renewable energy, air quality, green space |
+| transportation | public transit, bike lane, traffic calming, bus service |
+
+Topics can be customized in `config.py` under `TOPIC_SEEDS` (keywords) and `TOPIC_PHRASES` (phrases).
+
+## Output Format
+
+Classification results are saved in `data/results/` as JSON:
+
+```json
+{
+  "video_id": "abc123",
+  "title": "City Council Meeting - Jan 15, 2026",
+  "channel": "Springfield City",
+  "topics": ["budget", "housing"],
+  "topic_distribution": {"budget": 5, "housing": 3, "infrastructure": 1},
+  "classified_segments": [
+    {
+      "start": 1234.5,
+      "end": 1289.2,
+      "text": "...discussion of affordable housing initiative...",
+      "topics": [
+        {
+          "topic": "housing",
+          "score": 0.42,
+          "matched_keywords": ["housing", "affordable"],
+          "matched_phrases": ["affordable housing", "housing authority"]
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Configuration
+
+Edit `config.py` to customize:
+
+- `TOPIC_SEEDS` - Single-word seed terms for each topic (expanded via Datamuse)
+- `TOPIC_PHRASES` - Multi-word phrases for each topic (used as-is)
+- `DATAMUSE_MAX_RESULTS` - Max related words per seed term (default: 20)
+- `MIN_KEYWORD_SCORE` - Minimum score to assign a topic (default: 0.3)
+- `SEGMENT_WINDOW_SIZE` - Transcript segments to group together (default: 5)
+
+## How Classification Works
+
+See [NLP_APPROACH.md](./NLP_APPROACH.md) for detailed documentation on the keyword expansion and phrase matching approach.
+
+## Next Steps
+
+After validating the prototype:
+
+1. **Automate channel discovery** - Use YouTube API to find city council channels
+2. **Scale video collection** - Target top 5,000 municipalities by population
+3. **Add persistence layer** - Move from JSON files to a database
+4. **Add monitoring** - Watch for new videos on tracked channels
+5. **Improve classification** - Consider ML-based topic modeling (LDA, embeddings)
+
+## Dependencies
+
+- `youtube-transcript-api` - Fetches YouTube video transcripts
+- `requests` - HTTP client for Datamuse API calls

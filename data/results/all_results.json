@@ -1,0 +1,65 @@
+[
+  {
+    "video_id": "test_video_001",
+    "title": "City Council Meeting - Test",
+    "channel": "Test City Council",
+    "topics": [
+      "housing",
+      "budget"
+    ],
+    "topic_distribution": {
+      "housing": 1,
+      "budget": 1
+    },
+    "classified_segments": [
+      {
+        "start": 0,
+        "end": 150,
+        "text": "Good evening everyone, welcome to the city council meeting. Today we will discuss affordable housing initiatives in our community. The housing authority has proposed a new low income housing development. This project would provide section 8 housing vouchers to residents. Next, we have a zoning variance request for the downtown area.",
+        "topics": [
+          {
+            "topic": "housing",
+            "score": 0.3922,
+            "matched_keywords": [
+              "housing",
+              "affordable"
+            ],
+            "matched_phrases": [
+              "affordable housing",
+              "housing authority",
+              "housing development",
+              "low income housing",
+              "section 8"
+            ]
+          }
+        ]
+      },
+      {
+        "start": 150,
+        "end": 300,
+        "text": "The land use committee reviewed the special use permit application. Moving to budget matters, we need to discuss the general fund allocation. The fiscal year budget shows a property tax increase of two percent. The public transit system requires additional funding for bus service expansion. Finally, the police department requested funds for community policing programs.",
+        "topics": [
+          {
+            "topic": "budget",
+            "score": 0.4182,
+            "matched_keywords": [
+              "fiscal",
+              "tax",
+              "use",
+              "allocation",
+              "fund"
+            ],
+            "matched_phrases": [
+              "fiscal year",
+              "general fund",
+              "property tax",
+              "tax increase"
+            ]
+          }
+        ]
+      }
+    ],
+    "total_segments": 2,
+    "segments_with_topics": 2
+  }
+]

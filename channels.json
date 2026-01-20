@@ -1,0 +1,105 @@
+{
+  "channels": [
+    {
+      "name": "Austin City Council",
+      "city": "Austin",
+      "state": "TX",
+      "youtube_channel": "austintexasgov",
+      "videos": [
+        {"id": "REPLACE_WITH_VIDEO_ID_1", "title": "City Council Meeting - January 2026"},
+        {"id": "REPLACE_WITH_VIDEO_ID_2", "title": "City Council Meeting - December 2025"}
+      ]
+    },
+    {
+      "name": "Seattle City Council",
+      "city": "Seattle",
+      "state": "WA",
+      "youtube_channel": "seabornnow",
+      "videos": [
+        {"id": "REPLACE_WITH_VIDEO_ID_3", "title": "Full Council Meeting"},
+        {"id": "REPLACE_WITH_VIDEO_ID_4", "title": "Budget Committee Meeting"}
+      ]
+    },
+    {
+      "name": "Denver City Council",
+      "city": "Denver",
+      "state": "CO",
+      "youtube_channel": "dabornnow",
+      "videos": [
+        {"id": "REPLACE_WITH_VIDEO_ID_5", "title": "City Council Session"},
+        {"id": "REPLACE_WITH_VIDEO_ID_6", "title": "Planning Commission"}
+      ]
+    },
+    {
+      "name": "Portland City Council",
+      "city": "Portland",
+      "state": "OR",
+      "youtube_channel": "portlandoregon",
+      "videos": [
+        {"id": "REPLACE_WITH_VIDEO_ID_7", "title": "Council Meeting"},
+        {"id": "REPLACE_WITH_VIDEO_ID_8", "title": "Work Session"}
+      ]
+    },
+    {
+      "name": "Minneapolis City Council",
+      "city": "Minneapolis",
+      "state": "MN",
+      "youtube_channel": "minnborntv",
+      "videos": [
+        {"id": "REPLACE_WITH_VIDEO_ID_9", "title": "Regular Meeting"},
+        {"id": "REPLACE_WITH_VIDEO_ID_10", "title": "Committee of the Whole"}
+      ]
+    },
+    {
+      "name": "San Jose City Council",
+      "city": "San Jose",
+      "state": "CA",
+      "youtube_channel": "cityofsanjose",
+      "videos": [
+        {"id": "REPLACE_WITH_VIDEO_ID_11", "title": "City Council Meeting"},
+        {"id": "REPLACE_WITH_VIDEO_ID_12", "title": "Rules Committee"}
+      ]
+    },
+    {
+      "name": "Phoenix City Council",
+      "city": "Phoenix",
+      "state": "AZ",
+      "youtube_channel": "cityofphoenixaz",
+      "videos": [
+        {"id": "REPLACE_WITH_VIDEO_ID_13", "title": "Formal Meeting"},
+        {"id": "REPLACE_WITH_VIDEO_ID_14", "title": "Policy Session"}
+      ]
+    },
+    {
+      "name": "Columbus City Council",
+      "city": "Columbus",
+      "state": "OH",
+      "youtube_channel": "columbusohgov",
+      "videos": [
+        {"id": "REPLACE_WITH_VIDEO_ID_15", "title": "Regular Meeting"},
+        {"id": "REPLACE_WITH_VIDEO_ID_16", "title": "Zoning Committee"}
+      ]
+    },
+    {
+      "name": "Charlotte City Council",
+      "city": "Charlotte",
+      "state": "NC",
+      "youtube_channel": "charlottenc",
+      "videos": [
+        {"id": "REPLACE_WITH_VIDEO_ID_17", "title": "City Council Meeting"},
+        {"id": "REPLACE_WITH_VIDEO_ID_18", "title": "Budget Workshop"}
+      ]
+    },
+    {
+      "name": "San Francisco Board of Supervisors",
+      "city": "San Francisco",
+      "state": "CA",
+      "youtube_channel": "sfgovtv",
+      "videos": [
+        {"id": "REPLACE_WITH_VIDEO_ID_19", "title": "Board Meeting"},
+        {"id": "REPLACE_WITH_VIDEO_ID_20", "title": "Land Use Committee"}
+      ]
+    }
+  ],
+  "_instructions": "Replace REPLACE_WITH_VIDEO_ID_X with actual YouTube video IDs from these channels. You can find video IDs in YouTube URLs after 'v=' parameter (e.g., youtube.com/watch?v=dQw4w9WgXcQ -> video ID is dQw4w9WgXcQ)"
+}
