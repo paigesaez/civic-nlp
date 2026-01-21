@@ -181,3 +181,27 @@ After validating the prototype:
 
 - `youtube-transcript-api>=1.0.0` - Fetches YouTube video transcripts (uses instance-based API)
 - `requests` - HTTP client for Datamuse API calls
+
+## Acknowledgments
+
+This project is an experimental recreation of the approaches developed by these researchers and projects:
+
+### LocalView
+
+The foundational research on large-scale local government meeting analysis:
+
+> Barari, S., & Simko, T. (2023). LocalView, a database of public meetings for the study of local politics and policy-making in the United States. *Scientific Data*, 10(1), 135. https://doi.org/10.1038/s41597-023-02044-y
+
+- **Paper**: [Nature Scientific Data](https://www.nature.com/articles/s41597-023-02044-y)
+- **Dataset**: [localview.net](https://localview.net)
+
+### CivicSearch
+
+A search and discovery platform built on the LocalView corpus:
+
+- **Platform**: [civicsearch.org](https://civicsearch.org)
+- **Project**: [MIT Center for Constructive Communication](https://www.ccc.mit.edu/project/city-meeting-transcript-analysis/)
+
+### Why This Exists
+
+I built this prototype to understand the technical approach behind these tools — learning by recreating. All credit for the original research methodology goes to the teams above.
