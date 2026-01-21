@@ -182,6 +182,8 @@ After validating the prototype:
 - `youtube-transcript-api>=1.0.0` - Fetches YouTube video transcripts (uses instance-based API)
 - `requests` - HTTP client for Datamuse API calls
 
+**Note:** The [Datamuse API](https://www.datamuse.com/api/) is free to use with no API key required (up to 100,000 requests/day).
+
 ## Acknowledgments
 
 This project is an experimental recreation of the approaches developed by these researchers and projects:
@@ -201,6 +203,10 @@ A search and discovery platform built on the LocalView corpus:
 
 - **Platform**: [civicsearch.org](https://civicsearch.org)
 - **Project**: [MIT Center for Constructive Communication](https://www.ccc.mit.edu/project/city-meeting-transcript-analysis/)
+
+### Datamuse API
+
+Topic keyword expansion powered by the [Datamuse API](https://www.datamuse.com/api/), a free word-finding service.
 
 ### Why This Exists
 
